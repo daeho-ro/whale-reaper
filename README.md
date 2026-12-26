@@ -5,6 +5,7 @@ Whale 브라우저의 Helper 프로세스가 CPU를 과도하게 점유할 때 �
 ## 동작 방식
 
 실행 시 `Whale Helper` 프로세스 중 CPU 사용률이 임계값(기본 20%)을 초과하는 프로세스를 찾아 종료합니다.
+`Whale Helper (Renderer)`처럼 괄호가 붙은 Helper는 종료하면 탭이 오류로 죽을 수 있어 대상에서 제외합니다.
 종료는 SIGTERM → SIGKILL 순서로 시도하며, brew services를 통해 주기적으로 실행됩니다.
 
 ## 설치

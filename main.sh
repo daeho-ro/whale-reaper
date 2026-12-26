@@ -35,9 +35,11 @@ kill_process() {
 }
 
 # ── 프로세스 감지 및 종료 ─────────────────────────────────────
+# 이름이 정확히 "Whale Helper"인 프로세스만 대상으로 한다.
+# "Whale Helper (Renderer)" 등을 종료하면 열려 있는 탭이 오류 화면으로 죽는다.
 targets=$(
     /bin/ps -axo pid=,pcpu=,comm= \
-    | /usr/bin/awk -v t="$CPU_THRESHOLD" '$2+0 > t && /Whale Helper/'
+    | /usr/bin/awk -v t="$CPU_THRESHOLD" '$2+0 > t && /\/Whale Helper$/'
 )
 
 if [[ -z "$targets" ]]; then
